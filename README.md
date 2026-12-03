@@ -1,6 +1,6 @@
 <h1>ExpNo 5 : Implement Simple Hill Climbing Algorithm</h1> 
-<h3>Name: HARISH S </h3>
-<h3>Register Number: 212224230086 </h3>
+<h3>Name: HARISH S          </h3>
+<h3>Register Number: 212224230086           </h3>
 <H3>Aim:</H3>
 <p>Implement Simple Hill Climbing Algorithm and Generate a String by Mutating a Single Character at each iteration </p>
 <h2> Theory: </h2>
@@ -60,19 +60,20 @@ Score: 1  Solution :  Artificial Intelligencf<br>
 Score: 1  Solution :  Artificial Intelligencf<br>
 Score: 0  Solution :  Artificial Intelligence<br>
 
+## Program :
 
-## PROGRAM:
-```
+```python
+
 import random
 import string
 
-
 def generate_random_solution(answer):
-    length = len(answer)
-    return [random.choice(string.printable) for _ in range(length)]
-
+    # Find the length of answer and store it in l
+    l = len(answer)
+    return [random.choice(string.printable) for _ in range(l)]
 
 def evaluate(solution, answer):
+    print(solution)
     target = list(answer)
     diff = 0
 
@@ -80,48 +81,43 @@ def evaluate(solution, answer):
         s = solution[i]
         t = target[i]
 
-        # Calculate the ASCII difference between characters
+        # Difference between ASCII values of characters
         diff += abs(ord(s) - ord(t))
 
     return diff
 
-
 def mutate_solution(solution):
-    index = random.randint(0, len(solution) - 1)
-    solution[index] = random.choice(string.printable)
+    ind = random.randint(0, len(solution) - 1)
+    solution[ind] = random.choice(string.printable)
     return solution
 
-
-def simple_hill_climbing():
-    answer = "Artificial Intelligence"
-
-    # Generate initial random solution
+def SimpleHillClimbing():
+    answer = "Arti"
     best = generate_random_solution(answer)
     best_score = evaluate(best, answer)
 
     while True:
         print("Score:", best_score, "Solution:", "".join(best))
 
-        # Stop when the solution matches the answer
         if best_score == 0:
             break
 
-        # Create a new solution by changing one character
         new_solution = mutate_solution(list(best))
         score = evaluate(new_solution, answer)
-
 
         if score < best_score:
             best = new_solution
             best_score = score
 
+# Run the algorithm
+SimpleHillClimbing()
+
 ```
 
+## Output :
 
-## OUTPUT:
-<img width="613" height="555" alt="image" src="https://github.com/user-attachments/assets/461fcdc2-6618-405d-afd6-d510a1d65df5" /><BR><BR>
+<img width="732" height="642" alt="image" src="https://github.com/user-attachments/assets/4f1bc29d-7a7e-4283-aa84-7d778053f8bf" />
 
-<img width="558" height="571" alt="image" src="https://github.com/user-attachments/assets/dffdefb1-cf9a-47d1-9598-86a6f388f350" />
+<img width="672" height="701" alt="image" src="https://github.com/user-attachments/assets/b59089de-956f-4125-a0f8-e25399b41956" />
 
-## RESULT:
-Thus the Implementation of Simple Hill Climbing Algorithm is implemented successfully
+
